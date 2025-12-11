@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="allcss/faq.css" />
+    <link rel="stylesheet" href="allcss/responsive.css" />
+    <script defer src="script.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <title>Myprojects</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="navbar">
+        <div class="logoprojects">
+          <p><span class="js">JS</span> My project</p>
+        </div>
+        <nav class="main-nav">
+          <ul class="navlinks">
+            <li><a class="navlink" href="index.html">Home</a></li>
+            <li class="apps-link">
+              <a class="navlink" href="#" id="droptoggle"
+                >My apps
+                <span class="menu"
+                  ><ion-icon
+                    class="drop-icon"
+                    name="chevron-down-outline"
+                  ></ion-icon></span
+              ></a>
+              <div class="sublinks">
+                <a class="navlinkapp" href="weather.html">weather app</a>
+                <a class="navlinkapp" href="bmi.html">Bmi calculator</a>
+                <a class="navlinkapp" href="todo.html">Todolist</a>
+                <a class="navlinkapp" href="quiz.html">Quiz app</a>
+                <a class="navlinkapp" href="product.html">E-Cart App</a>
+              </div>
+            </li>
+
+            <li><a class="navlink" href="tab.html">Tabchange</a></li>
+            <li><a class="navlink" href="form.html">Form validation</a></li>
+            <li><a class="navlink" href="faq.html">Faq</a></li>
+          </ul>
+        </nav>
+
+        <div class="btnsec">
+          <button class="btn">Login</button>
+        </div>
+        <button class="btn-mob-nav">
+          <ion-icon class="icon-mob-nav" name="menu-outline"></ion-icon>
+          <ion-icon class="icon-mob-nav" name="close-outline"></ion-icon>
+        </button>
+      </div>
+    </header>
+    <div class="log">
+      <form class="loginform">
+        <button class="closebtn">
+          <ion-icon class="close-icon" name="close-outline"></ion-icon>
+        </button>
+        <p class="login">Login your account</p>
+        <input id="name" type="text" placeholder="username" />
+        <input id="mail" type="email" placeholder="email id" />
+        <button class="logbtn">login</button>
+      </form>
+    </div>
+    <div class="overlay"></div>
+
+    <section class="faqsection">
+      <p class="faq-heading">Frequent Ask Questions</p>
+      <div class="wholefaq">
+        <div class="leftsec">
+          <div class="accordion">
+            <button class="accordion-btn">
+              What is HTML
+              <span class="accortion-icon"
+                ><ion-icon
+                  class="drop-icon"
+                  name="chevron-down-outline"
+                ></ion-icon
+              ></span>
+            </button>
+
+            <div class="accordion-content">
+              htmlstands for hypertext markup language
+            </div>
+          </div>
+          <!---2d-->
+          <div class="accordion">
+            <button class="accordion-btn">
+              What is Javascript
+              <span class="accortion-icon"
+                ><ion-icon
+                  class="drop-icon"
+                  name="chevron-down-outline"
+                ></ion-icon
+              ></span>
+            </button>
+
+            <div class="accordion-content">
+              JS adds more interface to webpages.
+            </div>
+          </div>
+          <!-----3d-->
+          <div class="accordion">
+            <button class="accordion-btn">
+              What is CSS
+              <span class="accortion-icon"
+                ><ion-icon
+                  class="drop-icon"
+                  name="chevron-down-outline"
+                ></ion-icon
+              ></span>
+            </button>
+
+            <div class="accordion-content">Cascade stylesheet</div>
+          </div>
+          <!----4d--->
+          <div class="accordion">
+            <button class="accordion-btn">
+              What is Website?
+              <span class="accortion-icon"
+                ><ion-icon
+                  class="drop-icon"
+                  name="chevron-down-outline"
+                ></ion-icon
+              ></span>
+            </button>
+
+            <div class="accordion-content">
+              To make webpages using html,css and js.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+  <script>
+    //FAQ accordion/
+    const accordions = document.querySelectorAll(".accordion");
+
+    accordions.forEach((accordion) => {
+      const btn = accordion.querySelector(".accordion-btn");
+
+      btn.addEventListener("click", () => {
+        // Close all other accordions
+        accordions.forEach((item) => {
+          if (item !== accordion) {
+            item.classList.remove("active");
+          }
+        });
+
+        // Toggle the clicked one
+        accordion.classList.toggle("active");
+      });
+    });
+
+    // //dropdown//
+    const appsLink = document.querySelector(".apps-link");
+
+    // Toggle on click
+    document.getElementById("droptoggle").addEventListener("click", (e) => {
+      e.preventDefault(); // stop page jump
+      appsLink.classList.toggle("active");
+    });
+
+    // Optional: close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!appsLink.contains(e.target)) {
+        appsLink.classList.remove("active");
+      }
+    });
+
+    //login window//
+    const log = document.querySelector(".log");
+    const closebtn = document.querySelector(".closebtn");
+    const logbutton = document.querySelector(".btn");
+    const overlay = document.querySelector(".overlay");
+
+    logbutton.addEventListener("click", () => {
+      overlay.style.display = "block";
+      log.style.display = "block";
+    });
+
+    closebtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      log.style.display = "none";
+    });
+    //mobile version//
+    const btnNavEl = document.querySelector(".btn-mob-nav");
+    const headerEl = document.querySelector(".header");
+    btnNavEl.addEventListener("click", function () {
+      headerEl.classList.toggle("nav-open");
+    });
+  </script>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script defer src="script.js"></script>
+    <title>Calculator project1</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        background: #f1f1f1;
+        font-family: Arial, Helvetica, sans-serif;
+        flex-direction: column;
+        align-items: center;
+        margin: 80px;
+      }
+      .calculator-container {
+        background-color: white;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 12px 48px rgba(0, 0, 0, 0.2);
+        max-width: 330px;
+        margin-top: 20px;
+      }
+      h1 {
+        color: blue;
+        font-size: 42px;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 50px);
+        gap: 10px;
+      }
+      input {
+        width: 100%;
+        margin-bottom: 10px;
+        outline: none;
+        padding: 8px;
+      }
+      button {
+        height: 50px;
+        border-radius: 6px;
+        font-size: 20px;
+        cursor: pointer;
+        outline: none;
+        border: none;
+        width: 100%;
+      }
+      button:hover {
+        background-color: #ddd;
+      }
+      .result {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Calculator</h1>
+    <div class="calculator-container">
+      <input type="text" id="display" />
+      <div class="buttons">
+        <button onclick="cleardisplay()">C</button>
+        <button onclick="addvalue('*')">×</button>
+        <button onclick="addvalue('-')">-</button>
+        <button onclick="addvalue('/')">÷</button>
+        <button onclick="addvalue('7')">7</button>
+        <button onclick="addvalue('8')">8</button>
+        <button onclick="addvalue('9')">9</button>
+        <button onclick="addvalue('+')">+</button>
+        <button onclick="addvalue('4')">4</button>
+        <button onclick="addvalue('5')">5</button>
+        <button onclick="addvalue('6')">6</button>
+        <button onclick="result()">=</button>
+        <button onclick="addvalue('1')">1</button>
+        <button onclick="addvalue('2')">2</button>
+        <button onclick="addvalue('3')">3</button>
+        <button onclick="addvalue('0')">0</button>
+      </div>
+    </div>
+  </body>
+  <script>
+    let calculate = document.getElementById("display");
+    //clicking process//
+    function addvalue(value) {
+      calculate.value += value;
+    }
+    function cleardisplay() {
+      calculate.value = "";
+    }
+    function result() {
+      try {
+        calculate.value = eval(calculate.value);
+      } catch {
+        calculate.value = "Error";
+        calculate.style.color = "red";
+      }
+    }
+  </script>
+</html>

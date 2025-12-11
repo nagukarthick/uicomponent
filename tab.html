@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="allcss/tab.css" />
+    <link rel="stylesheet" href="allcss/responsive.css" />
+
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <title>Myprojects</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="navbar">
+        <div class="logoprojects">
+          <p><span class="js">JS</span> My project</p>
+        </div>
+        <nav class="main-nav">
+          <ul class="navlinks">
+            <li>
+              <a
+                class="navlink"
+                href="index.html
+              "
+                >Home</a
+              >
+            </li>
+            <li class="apps-link">
+              <a class="navlink" href="#" id="droptoggle"
+                >My apps
+                <span class="menu"
+                  ><ion-icon
+                    class="drop-icon"
+                    name="chevron-down-outline"
+                  ></ion-icon></span
+              ></a>
+              <div class="sublinks">
+                <a class="navlinkapp" href="weather.html">weather app</a>
+                <a class="navlinkapp" href="bmi.html">Bmi calculator</a>
+                <a class="navlinkapp" href="todo.html">Todolist</a>
+                <a class="navlinkapp" href="quiz.html">Quiz app</a>
+                <a class="navlinkapp" href="product.html">E-Cart App</a>
+              </div>
+            </li>
+
+            <li><a class="navlink" href="tab.html">Tabchange</a></li>
+            <li><a class="navlink" href="form.html">Form validation</a></li>
+            <li><a class="navlink" href="faq.html">Faq</a></li>
+          </ul>
+        </nav>
+
+        <div class="btnsec">
+          <button class="btn">Login</button>
+        </div>
+        <button class="btn-mob-nav">
+          <ion-icon class="icon-mob-nav" name="menu-outline"></ion-icon>
+          <ion-icon class="icon-mob-nav" name="close-outline"></ion-icon>
+        </button>
+      </div>
+      <div class="overlay"></div>
+    </header>
+    <div class="log">
+      <form class="loginform">
+        <button class="closebtn">
+          <ion-icon class="close-icon" name="close-outline"></ion-icon>
+        </button>
+        <p class="login">Login your account</p>
+        <input id="name" type="text" placeholder="username" />
+        <input id="mail" type="email" placeholder="email id" />
+        <button class="logbtn">login</button>
+      </form>
+    </div>
+    <section class="tabchange">
+      <div class="tab-container">
+        <div class="all-tabs">
+          <div class="tabs">
+            <button class="butn present" data-tab="tab1">Tab1</button>
+            <button class="butn" data-tab="tab2">Tab2</button>
+            <button class="butn" data-tab="tab3">Tab3</button>
+          </div>
+          <div class="content-tabs">
+            <div class="tab-content active" id="tab1">
+              <h3>Tab 1 content</h3>
+
+              <p>
+                This is the standard markup language for creating web pages.
+                HTML defines the structure and content of a web page using
+                elements and tags, such as headings, paragraphs, lists, images,
+                and links. It provides the semantic meaning and organization of
+                the information displayed in a web browser.
+              </p>
+            </div>
+            <div class="tab-content" id="tab2">
+              <h3>Tab 2 content</h3>
+
+              <p>
+                CSS is a style sheet language used to describe the presentation
+                of an HTML document. It controls the visual aspects of a web
+                page, including colors, fonts, layout, spacing, and
+                responsiveness. CSS allows for consistent styling across
+                multiple pages and separates the presentation from the content.
+              </p>
+            </div>
+            <div class="tab-content" id="tab3">
+              <h3>Tab 3 content</h3>
+
+              <p>
+                This is a programming language that enables interactive and
+                dynamic behavior on web pages. JavaScript can manipulate HTML
+                content, respond to user actions (like clicks or hovers), fetch
+                data from servers, and create complex animations and
+                functionalities. It brings interactivity and responsiveness to
+                the static structure provided by HTML and the styling applied by
+                CSS.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+  <script>
+    const buttons = document.querySelectorAll(".butn");
+    const contents = document.querySelectorAll(".tab-content");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        // Hide all contents
+        contents.forEach((content) => content.classList.remove("active"));
+
+        // Remove active state from all buttons
+        buttons.forEach((btn) => btn.classList.remove("present"));
+
+        // Show the selected tab content
+        const tabId = button.getAttribute("data-tab");
+        document.getElementById(tabId).classList.add("active");
+
+        // Highlight the clicked button
+        button.classList.add("present");
+      });
+    });
+
+    //dropdown//
+    const appsLink = document.querySelector(".apps-link");
+
+    // Toggle on click
+    document.getElementById("droptoggle").addEventListener("click", (e) => {
+      e.preventDefault(); // stop page jump
+      appsLink.classList.toggle("active");
+    });
+
+    // Optional: close dropdown when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!appsLink.contains(e.target)) {
+        appsLink.classList.remove("active");
+      }
+    });
+
+    //login window//
+    const log = document.querySelector(".log");
+    const closebtn = document.querySelector(".closebtn");
+    const logbutton = document.querySelector(".btn");
+    const overlay = document.querySelector(".overlay");
+
+    logbutton.addEventListener("click", () => {
+      overlay.style.display = "block";
+      log.style.display = "block";
+    });
+
+    closebtn.addEventListener("click", () => {
+      overlay.style.display = "none";
+      log.style.display = "none";
+    });
+    //mobile version//
+    const btnNavEl = document.querySelector(".btn-mob-nav");
+    const headerEl = document.querySelector(".header");
+    btnNavEl.addEventListener("click", function () {
+      headerEl.classList.toggle("nav-open");
+    });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000, // Animation duration in ms
+      once: true, // Animation happens only once when scrolled into view
+    });
+  </script>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Cart</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      header {
+        padding: 20px;
+        background-color: #f1f3f5;
+        position: sticky; /* Makes it stick when scrolling */
+        top: 0;
+        z-index: 1000;
+      }
+      .js {
+        background-color: #9775fa;
+        border-radius: 50%;
+        padding: 12px 10px;
+        color: white;
+        font-size: 20px;
+      }
+      .navbar {
+        display: flex;
+        padding: 24px 20px;
+        position: relative;
+      }
+      .navlinks {
+        display: flex;
+        gap: 12px;
+        flex: 0 0 40%;
+      }
+      .navlinks li {
+        list-style: none;
+      }
+
+      .navlink {
+        text-decoration: none;
+        color: black;
+        font-size: 18px;
+
+        padding: 8px 10px;
+        border-radius: 2px;
+        letter-spacing: 1.3px;
+      }
+      .navlink:hover {
+        background-color: #9775fa;
+        color: white;
+      }
+      .first {
+        background-color: #9775fa;
+        letter-spacing: 1.2px;
+        color: white;
+      }
+
+      .drop-icon {
+        margin-left: 12px;
+      }
+      .logoprojects p {
+        font-size: 28px;
+        margin-left: 24px;
+      }
+      .logoprojects {
+        flex: 0 0 40%;
+      }
+
+      .btnsec {
+        flex: 0 0 5%;
+      }
+
+      .btn {
+        position: absolute;
+        right: 0%;
+        top: 0%;
+        padding: 12px 20px;
+        border-radius: 2px;
+        letter-spacing: 1.3px;
+        background-color: #9775fa;
+        color: white;
+        font-size: 18px;
+        border: none;
+        outline: none;
+        margin-top: 10px;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: #f7f7f7;
+        color: #333;
+      }
+
+      h2 {
+        margin-bottom: 10px;
+        color: #444;
+      }
+
+      .product-btn {
+        padding: 8px 15px;
+        margin: 5px;
+        border: none;
+        border-radius: 5px;
+        background-color: #9775fa;
+        color: white;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .product-btn:hover {
+        background: #45a049;
+      }
+      .container {
+        width: 100vw;
+        display: flex;
+        justify-content: center;
+      }
+
+      .cart-box {
+        background: #fff;
+        padding: 15px;
+        border-radius: 8px;
+
+        max-width: 300px;
+        margin-top: 15px;
+      }
+
+      .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 0;
+        border-bottom: 1px solid #ddd;
+      }
+
+      .cart-item:last-child {
+        border-bottom: none;
+      }
+
+      .remove-btn {
+        padding: 4px 10px;
+        border: none;
+        border-radius: 4px;
+        background: #e74c3c;
+        color: white;
+        font-size: 12px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .remove-btn:hover {
+        background: #c0392b;
+      }
+
+      .clear-btn {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px;
+        border: none;
+        border-radius: 5px;
+        background: #555;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .clear-btn:hover {
+        background: #333;
+      }
+      .productlist {
+        max-width: 1000px;
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
+        padding: 32px 20px;
+        margin-top: 32px;
+      }
+      .total {
+        text-align: right;
+        font-size: 16px;
+        margin-top: 10px;
+      }
+      @media (max-width: 600px) {
+        .container {
+          width: 80vw;
+          display: flex;
+          justify-content: center;
+          /* align-items: center; */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="productlist">
+        <h2>Products</h2>
+        <button class="product-btn" onclick="addtocart('apple',1)">
+          🍎 apple - $1
+        </button>
+        <button class="product-btn" onclick="addtocart('banana',0.5)">
+          🍌 banana - $0.5
+        </button>
+        <button class="product-btn" onclick="addtocart('orange',0.8)">
+          🍊 orange - $0.8
+        </button>
+
+        <h2>Cart</h2>
+        <div id="cart" class="cart-box"></div>
+      </div>
+    </div>
+    <script>
+      let cart = [];
+
+      function addtocart(name, price) {
+        let item = cart.find((p) => p.name === name);
+        if (item) {
+          item.qty++;
+        } else {
+          cart.push({ name, price, qty: 1 });
+        }
+        showcart();
+      }
+
+      function removecartitem(name) {
+        let item = cart.find((p) => p.name === name);
+        if (item) {
+          item.qty--;
+          if (item.qty === 0) {
+            cart = cart.filter((p) => p.name !== name);
+          }
+        }
+        showcart();
+      }
+
+      function clearCart() {
+        cart = [];
+        showcart();
+      }
+
+      function showcart() {
+        let cartdiv = document.getElementById("cart");
+        cartdiv.innerHTML = "";
+
+        if (cart.length === 0) {
+          cartdiv.innerHTML = "<p>Your cart is empty.</p>";
+          return;
+        }
+
+        let total = 0;
+        cart.forEach((item) => {
+          let itemTotal = item.qty * item.price;
+          total += itemTotal;
+          cartdiv.innerHTML += `
+          <div class="cart-item">
+            <span>${item.name} x ${item.qty} = $${itemTotal.toFixed(2)}</span>
+            <button class="remove-btn" onclick="removecartitem('${
+              item.name
+            }')">Remove</button>
+          </div>
+        `;
+        });
+
+        cartdiv.innerHTML += `<hr><p class="total"><b>Total: $${total.toFixed(
+          2
+        )}</b></p>`;
+        cartdiv.innerHTML += `<button class="clear-btn" onclick="clearCart()">Clear Cart</button>`;
+      }
+    </script>
+  </body>
+</html>

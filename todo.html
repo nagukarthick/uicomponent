@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="todo.css" />
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <script defer src="script.js"></script>
+    <title>To do list</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        height: 100vh;
+      }
+      .todo-container {
+        display: flex;
+        flex-direction: column;
+        width: 50%;
+        background: linear-gradient(50deg, blue, rgb(92, 164, 93));
+        justify-content: flex-start;
+        align-items: center;
+      }
+      .todolist {
+        background-color: white;
+        margin: 20px;
+        width: 60%;
+        padding: 40px;
+      }
+      h1 {
+        text-align: left;
+      }
+      input {
+        padding: 8px 24px;
+        width: 90%;
+      }
+
+      .plus-icon {
+        width: 28px;
+        height: 28px;
+        color: white;
+      }
+      .plus-btn {
+        position: absolute;
+        background-color: blue;
+        border: none;
+        outline: none;
+        top: 1px;
+        margin-left: 10px;
+      }
+      .content {
+        width: 100%;
+        text-align: left;
+        margin-left: 10px;
+      }
+      .input-sec {
+        position: relative;
+        margin-top: 20px;
+      }
+      .check {
+        width: 36px;
+        height: 36px;
+        color: black;
+        background-color: blue;
+      }
+      .newtask {
+        display: flex; /* Text left + button right */
+        padding: 6px;
+        margin-top: 10px;
+        border-radius: 6px;
+      }
+
+      .delete-btn {
+        background: blue;
+        color: white;
+        border: none;
+        padding: 5px 8px;
+        cursor: pointer;
+      }
+      .unorderlist li {
+        display: flex;
+        align-items: center; /* vertical center */
+        gap: 8px;
+        padding: 5px;
+      }
+
+      .unorderlist li .check {
+        width: 20px; /* fixed size */
+        height: 20px;
+      }
+
+      /****respons***/
+      @media (max-width: 1200px) {
+        .todolist {
+          background-color: white;
+          margin: 20px;
+          width: 90%;
+          padding: 40px;
+        }
+      }
+      @media (max-width: 991px) {
+        .todolist {
+          background-color: white;
+          margin: 20px;
+          width: 90%;
+          padding: 40px;
+        }
+      }
+      @media (max-width: 768px) {
+        .todolist {
+          background-color: white;
+          margin: 20px;
+          width: 90%;
+          padding: 40px;
+        }
+        .todo-container {
+          display: flex;
+          flex-direction: column;
+          width: 90%;
+          background: linear-gradient(50deg, blue, rgb(92, 164, 93));
+          justify-content: flex-start;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-container">
+      <div class="todolist">
+        <h3>Todo App</h3>
+        <div class="input-sec">
+          <input type="text" placeholder="add text" id="inputlist" />
+          <button class="plus-btn" onclick="change()">
+            <ion-icon class="plus-icon" name="add-outline"></ion-icon>
+          </button>
+        </div>
+        <ul class="unorderlist"></ul>
+      </div>
+    </div>
+  </body>
+  <script>
+    const inputarea = document.getElementById("inputlist");
+    const listarea = document.querySelector(".unorderlist");
+
+    // Function to add a new task
+    function change() {
+      const newinput = inputarea.value.trim();
+
+      // Prevent adding empty tasks
+      if (newinput === "") {
+        alert("Please enter the text");
+        return;
+      }
+
+      // Create a list item
+      const li = document.createElement("li");
+      li.className = "newtask";
+
+      // Create the task text
+      const span = document.createElement("span");
+      span.textContent = newinput;
+      span.className = "content";
+
+      // Checkbox
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.className = "check";
+      // Create the delete button
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Delete";
+      delBtn.className = "delete-btn";
+      // Delete function for this specific task
+      delBtn.onclick = function (e) {
+        e.preventDefault();
+        if (checkbox.checked) {
+          listarea.removeChild(li);
+        } else {
+          alert("Please click the checkbox before deleting.");
+        }
+      };
+
+      // Add text and delete button into li
+      li.appendChild(checkbox);
+      li.appendChild(span);
+      li.appendChild(delBtn);
+
+      // Add li into the ul
+      listarea.appendChild(li);
+
+      // Clear input box
+      inputarea.value = "";
+    }
+  </script>
+</html>

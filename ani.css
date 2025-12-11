@@ -1,0 +1,211 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8f9fa;
+}
+
+.header-section {
+  height: 20vh;
+  background: linear-gradient(30deg, purple, pink, purple);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 40px;
+}
+.globe-logo img {
+  width: 70px;
+}
+.globe-logo {
+  display: flex;
+  gap: 20px;
+}
+.globe-icon {
+  width: 56px;
+  height: 56px;
+  color: white;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(180deg);
+  }
+}
+.creative {
+  font-size: 42px;
+  color: white;
+  animation: slideIn 1s ease-out forwards;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.unorder {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+.navlink {
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+}
+.navlink:hover,
+.navlink:active {
+  text-decoration: underline;
+}
+/***first-section***/
+.first-section {
+}
+.header-section {
+  display: flex;
+}
+.imag-sec img {
+  width: 70%;
+  height: 100%;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.hero-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.text-sec {
+  flex: 0 0 60%;
+  font-size: 32px;
+}
+.imag-sec {
+  flex: 0 0 40%;
+  margin-top: 40px;
+}
+
+.typing {
+  font-size: 42px;
+  color: purple;
+  animation: typing 4s steps(20) forwards, blink 0.6s step-end infinite;
+}
+
+.team-para {
+  font-size: 24px;
+  width: 70%;
+  margin-top: 32px;
+  line-height: 1.3;
+}
+.team {
+  font-size: 28px;
+  width: 70%;
+  line-height: 1.3;
+  margin-top: 24px;
+}
+.start {
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(to right, purple, #5c7cfa);
+  font-size: 18px;
+  padding: 12px 14px;
+  animation: blinkAnim 2s step-start infinite;
+}
+@keyframes blinkAnim {
+  50% {
+    opacity: 0;
+  } /* makes it disappear */
+}
+.startlink {
+  margin-top: 20px;
+}
+.team {
+  text-align: center;
+}
+/****gsap-section****/
+.gsap-section {
+  margin-top: 80px;
+}
+.scroll-trigger {
+}
+.trigger img {
+  width: 50%;
+}
+.whole-scrollani {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px;
+  gap: 10px;
+}
+.grid {
+  display: grid;
+}
+.trigger {
+  display: flex;
+  align-items: center;
+}
+.scroll-heading {
+  text-align: left;
+  font-size: 42px;
+  letter-spacing: 1.3px;
+}
+.plug {
+  padding: 12px 14px;
+  font-size: 20px;
+  letter-spacing: 1.3px;
+  margin-top: 32px;
+  transform: translateX(0%);
+}
+.scrolltoplugin-sec {
+  height: 90vh;
+}
+.animate {
+  margin-top: 90px;
+}
+.card {
+  width: 500px;
+  height: 500px;
+}
+.card.big {
+  width: 150px;
+  height: 150px;
+}
+.lilly {
+  width: 300px;
+  height: 300px;
+  clip-path: circle(50% at 50% 50%);
+}
+.box {
+  width: 80px;
+  height: 80px;
+  margin: 20px;
+  display: inline-block;
+}
+.red {
+  background: tomato;
+}
+.blue {
+  background: dodgerblue;
+}
+.green {
+  background: seagreen;
+}

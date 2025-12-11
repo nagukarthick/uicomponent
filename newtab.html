@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+    <style>
+      .acoor-content {
+        display: none;
+      }
+      .accor-btn {
+        width: 100%;
+        text-align: left;
+      }
+      .accordion {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .accortion-icon {
+        position: absolute;
+        right: 10px;
+      }
+      .accordion.active .drop-icon {
+        transform: rotate(180deg);
+      }
+      .accordion.active .acoor-content {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="acor-container">
+      <div class="accorians">
+        <div class="accordion">
+          <button class="accor-btn">
+            what is html<span class="accortion-icon"
+              ><ion-icon
+                class="drop-icon"
+                name="chevron-down-outline"
+              ></ion-icon
+            ></span>
+            <div class="acoor-content">
+              <p>jfzdghkfsjnbvcdfyghjnbvghfhbndvsgyuhjf</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="accordion">
+          <button class="accor-btn">
+            what is html<span class="accortion-icon"
+              ><ion-icon
+                class="drop-icon"
+                name="chevron-down-outline"
+              ></ion-icon
+            ></span>
+          </button>
+          <div class="acoor-content">
+            <p>jfzdghkfsjnbvcdfyghjnbvghfhbndvsgyuhjf</p>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accor-btn">
+            what is html<span class="accortion-icon"
+              ><ion-icon
+                class="drop-icon"
+                name="chevron-down-outline"
+              ></ion-icon
+            ></span>
+          </button>
+          <div class="acoor-content">
+            <p>jfzdghkfsjnbvcdfyghjnbvghfhbndvsgyuhjf</p>
+          </div>
+        </div>
+        <div class="accordion">
+          <button class="accor-btn">
+            what is html<span class="accortion-icon"
+              ><ion-icon
+                class="drop-icon"
+                name="chevron-down-outline"
+              ></ion-icon
+            ></span>
+          </button>
+          <div class="acoor-content">
+            <p>jfzdghkfsjnbvcdfyghjnbvghfhbndvsgyuhjf</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    const allaccrodion = document.querySelectorAll(".accordion");
+    allaccrodion.forEach((model) => {
+      const acorbtn = model.querySelector(".accor-btn");
+      acorbtn.addEventListener("click", () => {
+        allaccrodion.forEach((otheritem) => {
+          if (otheritem !== model) {
+            otheritem.classList.remove("active");
+          }
+        });
+
+        model.classList.toggle("active");
+      });
+    });
+  </script>
+</html>
